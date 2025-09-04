@@ -15,7 +15,8 @@ const translations = {
       { uiName: "Ярость Дракулы", collectionType: "FuryOfDracula"},
       { uiName: "Root", collectionType: "Root"},
       { uiName: "Это моя война", collectionType: "ThisWarOfMine"},
-      { uiName: "Эволюция", collectionType: "Evolution"}
+      { uiName: "Эволюция", collectionType: "Evolution"},
+      {uiName: "Манчкин", collectionType: "Munchkin"}
     ],
 
   },
@@ -35,7 +36,8 @@ const translations = {
       { uiName: "Fury of Dracula", collectionType: "FuryOfDracula"},
       { uiName: "Root", collectionType: "Root"},
       { uiName: "This War of Mine", collectionType: "ThisWarOfMine"},
-      { uiName: "Evolution", collectionType: "Evolution"}
+      { uiName: "Evolution", collectionType: "Evolution"},
+      {uiName: "Munchkin", collectionType: "Munchkin"}
     ]
   },
 };
