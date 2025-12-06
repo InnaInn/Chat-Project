@@ -4,6 +4,7 @@ import burgerMenuLight from "../img/burgerMenuLight.svg";
 import burgerMenuDark from "../img/burgerMenuDark.svg";
 import closeImgDark from "../img/closeImgDark.svg";
 import closeImgLight from "../img/closeImgLight.svg";
+import Randomizer from "./Randomizer/Randomizer";
 
 function Header({ language, toggleLanguage, translations, onToggleTheme, isLightTheme,  onSelectGame }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -63,6 +64,7 @@ function Header({ language, toggleLanguage, translations, onToggleTheme, isLight
           </label>
         </div>
         <GameSelector language={language} translations={translations} onSelectGame={onSelectGame} />
+        <Randomizer collectionType={onSelectGame}></Randomizer>
       </div>
       <div
         className={`burgerIcon mobileOnly ${menuOpen ? "menuOpen" : ""}`}

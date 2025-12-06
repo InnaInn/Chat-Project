@@ -37,7 +37,7 @@ const translations = {
       { uiName: "Root", collectionType: "Root"},
       { uiName: "This War of Mine", collectionType: "ThisWarOfMine"},
       { uiName: "Evolution", collectionType: "Evolution"},
-      {uiName: "Munchkin", collectionType: "Munchkin"}
+      { uiName: "Munchkin", collectionType: "Munchkin"}
     ]
   },
 };
