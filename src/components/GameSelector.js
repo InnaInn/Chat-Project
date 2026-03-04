@@ -2,44 +2,114 @@ import React, { useState, useEffect } from "react";
 
 function GameSelector({ language, translations, onSelectGame }) {
   const options = translations[language].gameOptions;
-  const [value, setValue] = useState(options.length > 0 ? options[0].uiName : "");
+  const [selectedGame, setSelectedGame] = useState(null);
   const [showList, setShowList] = useState(false);
 
-  useEffect(() => {
-    if (options.length > 0) {
-      onSelectGame(options[0]);
-    }
-  }, [language, translations, onSelectGame]);
+  const STORAGE_KEY = 'selectedGame';
 
-  const filtered = options.filter(opt =>
-    opt.uiName.toLowerCase().includes(value.toLowerCase())
-  );
+  useEffect(() => {
+    const savedGame = localStorage.getItem(STORAGE_KEY);
+
+    if (savedGame) {
+      try {
+        const parsedGame = JSON.parse(savedGame);
+        const gameExists = options.some(opt => opt.collectionType === parsedGame.collectionType);
+
+        if (gameExists) {
+          setSelectedGame(parsedGame);
+          onSelectGame(parsedGame);
+        }
+      } catch (error) {
+        console.error('Ошибка при загрузке игры:', error);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const savedGame = localStorage.getItem(STORAGE_KEY);
+
+    if (savedGame) {
+      try {
+        const parsedGame = JSON.parse(savedGame);
+        const gameExists = options.some(opt => opt.collectionType === parsedGame.collectionType);
+
+        if (gameExists) {
+          setSelectedGame(parsedGame);
+          onSelectGame(parsedGame);
+        } else {
+          setSelectedGame(null);
+          onSelectGame(null);
+        }
+      } catch (error) {
+        setSelectedGame(null);
+        onSelectGame(null);
+      }
+    } else {
+      setSelectedGame(null);
+      onSelectGame(null);
+    }
+  }, [language, options, onSelectGame]);
 
   const handleSelect = (option) => {
-    setValue(option.uiName);
+    setSelectedGame(option);
     setShowList(false);
     onSelectGame(option);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(option));
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (!event.target.closest('.gameList')) {
+        setShowList(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   return (
     <div className="gameList">
-      <input
+      <div
         className="gameInput"
-        type="text"
-        placeholder={translations[language].gamePlaceholder}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        onFocus={() => setShowList(true)}
-        onBlur={() => setTimeout(() => setShowList(false), 150)}
-      />
-      {showList && filtered.length > 0 && (
+        onClick={() => setShowList(!showList)}
+        style={{
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between'
+        }}
+      >
+        <span>
+          {selectedGame ? selectedGame.uiName : translations[language].gamePlaceholder}
+        </span>
+        <span style={{
+          fontSize: '12px',
+          opacity: 0.7,
+          transform: showList ? 'rotate(180deg)' : 'none',
+          transition: 'transform 0.3s ease'
+        }}>
+          ▼
+        </span>
+      </div>
+
+      {showList && (
         <ul className="dropdownList">
-          {filtered.map((option, i) => (
+          {options.map((option) => (
             <li
-              key={i}
+              key={option.collectionType}
               collection-type={option.collectionType}
               className="dropdownItem"
               onClick={() => handleSelect(option)}
+              style={{
+                backgroundColor: selectedGame?.collectionType === option.collectionType
+                  ? 'var(--language-btn-bg)'
+                  : 'transparent',
+                color: selectedGame?.collectionType === option.collectionType
+                  ? 'var(--language-btn-color)'
+                  : 'var(--text-color)'
+              }}
             >
               {option.uiName}
             </li>

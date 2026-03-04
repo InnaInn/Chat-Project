@@ -5,7 +5,7 @@ const translations = {
     changeLanguage: "Сменить язык",
     send: "Отправить",
     startVoice: "Голосовой ввод",
-    gamePlaceholder: "Выберите игру или начните ввод...",
+    gamePlaceholder: "Выберите игру",
     noSupport: "Браузер не поддерживает голосовой ввод",
     loading: "Мыслю над ответом...",
     gameOptions: [
@@ -16,9 +16,16 @@ const translations = {
       { uiName: "Root", collectionType: "Root"},
       { uiName: "Это моя война", collectionType: "ThisWarOfMine"},
       { uiName: "Эволюция", collectionType: "Evolution"},
-      {uiName: "Манчкин", collectionType: "Munchkin"}
+      { uiName: "Манчкин", collectionType: "Munchkin"}
     ],
-
+    randomizer: {
+      buttonText: "Случайный выбор",
+      newRandomTitle: "Новый случайный выбор",
+      closeTitle: "Закрыть",
+      resultAlt: "Результат",
+      justNow: "только что",           
+     secondsAgo: "секунд назад"
+    }
   },
   en: {
     welcome: "Hey there 👋! Start chatting right now!",
@@ -26,7 +33,7 @@ const translations = {
     changeLanguage: "Change language",
     send: "Send",
     startVoice: "Voice Input",
-    gamePlaceholder: "Choose a game or start typing...",
+    gamePlaceholder: "Choose a game",
     noSupport: "Your browser doesn't support speech recognition",
     loading: "Thinking of a response...",
     gameOptions: [
@@ -38,7 +45,15 @@ const translations = {
       { uiName: "This War of Mine", collectionType: "ThisWarOfMine"},
       { uiName: "Evolution", collectionType: "Evolution"},
       { uiName: "Munchkin", collectionType: "Munchkin"}
-    ]
+    ],
+    randomizer: {
+      buttonText: "Random roll",
+      newRandomTitle: "New random choice",
+      closeTitle: "Close",
+      resultAlt: "Result",
+      justNow: "just now",            
+      secondsAgo: "seconds ago"
+    }
   },
 };
 

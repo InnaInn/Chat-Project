@@ -1,115 +1,121 @@
-/* ================== COMPACT RESULT WINDOW ================== */
-
-.compact-result-window {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 15px;
-    padding: 12px 15px;
-    background: var(--bubble-bg);
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    animation: slideInCompact 0.3s ease-out;
-    gap: 15px;
-    min-height: 70px;
-    max-width: 100%;
-    overflow: hidden;
-}
-
-.compact-result-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.compact-result-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 80px;
-    border-right: 2px solid var(--border-color);
-    padding-right: 15px;
-}
-
-.compact-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.compact-meta-label {
-    font-size: 11px;
-    color: var(--placeholder-color);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    font-weight: 500;
-}
-
-.compact-meta-value {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-color);
-    background: var(--input-bg);
-    padding: 2px 8px;
-    border-radius: 4px;
-    min-width: 30px;
-    text-align: center;
-}
-
-.compact-result-content {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.compact-text-result {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-color);
-    padding: 8px 12px;
-    background: var(--input-bg);
-    border-radius: 6px;
-    border: 1px solid var(--border-color);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-    flex: 1;
-    min-width: 0;
-}
-
-.compact-image-container {
+.randomizerButton {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 0;
-    max-width: 100%;
+    gap: 8px;
+    background: var(--rondom-btn-bg);
+    color: var(--language-btn-color);
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    border: none;
 }
 
-.compact-result-image {
-    max-height: 50px;
+.randomizerIcon {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--rondom-btn-bg);
+    border: none;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+}
+
+.randomizerIcon:hover {
+    background: var(--language-btn-hover);
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.randomizerIcon:active {
+    transform: scale(0.95);
+}
+
+.randomizerIcon img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.compactResultWindow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bubble-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px 25px;
+    min-width: 320px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease;
+    z-index: 2000;
+    backdrop-filter: blur(10px);
+    gap: 20px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.compactResultLeft {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.compactTextResult {
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--text-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 100%;
+    min-width: 200px;
+    text-align: center;
+}
+
+.compactResultImage {
     max-width: 100px;
     border-radius: 6px;
     object-fit: contain;
-    border: 1px solid var(--border-color);
-    background: var(--input-bg);
-    padding: 2px;
+
 }
 
-.compact-result-actions {
+.compactResultActions {
     display: flex;
     gap: 8px;
     flex-shrink: 0;
 }
 
-.compact-reroll-btn,
-.compact-close-btn {
+.compactRerollBtn,
+.compactCloseBtn {
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -123,167 +129,166 @@
     flex-shrink: 0;
 }
 
-.compact-reroll-btn {
+.compactRerollBtn {
     background: var(--language-btn-bg);
     color: var(--language-btn-color);
 }
 
-.compact-reroll-btn:hover {
+.compactRerollBtn:hover {
     background: var(--language-btn-hover);
     transform: rotate(90deg);
 }
 
-.compact-reroll-btn svg {
+.compactRerollBtn svg {
     width: 16px;
     height: 16px;
 }
 
-.compact-close-btn {
+.compactCloseBtn {
     background: var(--input-bg);
     color: var(--text-color);
     font-size: 20px;
     line-height: 1;
 }
 
-.compact-close-btn:hover {
+.compactCloseBtn:hover {
     background: rgba(255, 0, 0, 0.1);
     color: #ff4444;
 }
 
-@keyframes slideInCompact {
+
+@media all and (min-width: 319px) and (max-width: 767px) {
+    .randomizerButton {
+        display: none;
+    }
+
+    .randomizerIcon {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+        margin-left: 15px;
+    }
+
+    .randomizerIcon img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .compactResultWindow {
+        min-width: 280px;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .compactTextResult {
+        font-size: 25px;
+        padding: 6px 10px;
+        min-width: 150px;
+    }
+
+    .timeText {
+        font-size: 11px;
+        padding: 4px 8px;
+        margin-top: 8px;
+    }
+}
+
+
+@media all and (min-width: 767px) and (max-width: 1279px) {
+    .randomizerButton {
+        display: none;
+    }
+
+    .randomizerIcon {
+        display: flex;
+        width: 38px;
+        height: 38px;
+        padding: 7px;
+        margin-left: 60px;
+    }
+
+    .randomizerIcon img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .compactResultWindow {
+        min-width: 300px;
+        padding: 18px 22px;
+    }
+}
+
+@media (min-width: 768px) {
+    .randomizerButton {
+        display: flex;
+        margin-left: 30px;
+    }
+
+    .randomizerIcon {
+        display: none;
+    }
+}
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1999;
+    animation: fadeInOverlay 0.3s ease;
+}
+
+@keyframes fadeInOverlay {
     from {
         opacity: 0;
-        transform: translateY(-10px) scale(0.95);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
     }
 }
 
-/* ================== МЕДИА-ЗАПРОСЫ ДЛЯ КОМПАКТНОГО ОКНА ================== */
-
-@media all and (min-width: 319px) and (max-width: 767px) {
-    .compact-result-window {
-        padding: 10px 12px;
-        gap: 10px;
-        min-height: 60px;
-        flex-wrap: wrap;
-    }
-
-    .compact-result-left {
-        gap: 10px;
-        flex: 1 1 100%;
-    }
-
-    .compact-result-meta {
-        min-width: 70px;
-        padding-right: 10px;
-    }
-
-    .compact-meta-value {
-        font-size: 16px;
-        padding: 1px 6px;
-    }
-
-    .compact-text-result {
-        font-size: 13px;
-        padding: 6px 10px;
-        max-width: calc(100vw - 220px);
-    }
-
-    .compact-result-image {
-        max-height: 40px;
-        max-width: 80px;
-    }
-
-    .compact-result-actions {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        gap: 5px;
-    }
-
-    .compact-reroll-btn,
-    .compact-close-btn {
-        width: 32px;
-        height: 32px;
-    }
-
-    .compact-reroll-btn svg {
-        width: 14px;
-        height: 14px;
-    }
-
-    .compact-close-btn {
-        font-size: 18px;
-    }
-}
-
-@media all and (min-width: 767px) and (max-width: 1279px) {
-    .compact-result-window {
-        padding: 12px 15px;
-        gap: 12px;
-    }
-
-    .compact-text-result {
-        font-size: 14px;
-        max-width: 300px;
-    }
-
-    .compact-result-image {
-        max-height: 45px;
-        max-width: 90px;
-    }
-}
-
-/* ================== ТЕМНЫЕ/СВЕТЛЫЕ ТЕМЫ ДЛЯ КОМПАКТНОГО ОКНА ================== */
-
-body.light-theme .compact-result-window {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-body.light-theme .compact-reroll-btn {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-body.light-theme .compact-close-btn:hover {
-    background: rgba(255, 0, 0, 0.15);
-}
-
-/* ================== АДАПТАЦИЯ СУЩЕСТВУЮЩИХ СТИЛЕЙ ================== */
-
-/* Обновляем стили кнопки рандомизатора */
-.randomizer-button {
+.compactResultWindow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border: none;
-    padding: 14px 28px;
-    font-size: 16px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-    font-weight: 600;
-    width: 100%;
-    margin-bottom: 20px;
-    font-family: "DM Sans", sans-serif;
+    justify-content: space-between;
+    background: var(--bubble-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px 25px;
+    min-width: 320px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease;
+    z-index: 2000;
+    backdrop-filter: blur(10px);
+    gap: 20px;
 }
 
-.randomizer-button svg {
-    flex-shrink: 0;
-    transition: transform 0.3s ease;
+.timeText {
+    font-size: 12px;
+    color: var(--placeholder-color);
+    text-align: center;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.randomizer-button:hover:not(:disabled) svg {
-    transform: rotate(90deg);
-}
 
-.randomizer-button:active:not(:disabled) svg {
-    transform: rotate(180deg);
+.compactResultLeft {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
 }

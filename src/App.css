@@ -16,6 +16,7 @@
   --language-btn-bg: #ffcc00;
   --language-btn-color: #333;
   --language-btn-hover: #ff9900;
+  --rondom-btn-bg: #ff9900;
   --bg-gameInput: linear-gradient(180deg, #393c63, #505375);
   --gameInput-hover: #505375;
   --background-drop-down-burger: #1f1f2e;
@@ -36,6 +37,7 @@ body.light-theme {
   --language-btn-bg: #5f8fff;
   --language-btn-color: #ffffff;
   --language-btn-hover: #376fd6;
+  --rondom-btn-bg: #376fd6;
   --bg-gameInput: rgba(255, 255, 255, 0.9);
   --gameInput-hover: rgba(230, 230, 230, 0.9);
   --background-drop-down-burger: #ffffff;
@@ -675,7 +677,7 @@ input:checked~.slider::before {
   }
 
   .gameInput {
-    width: 130%;
+    width: 170px;
     font-size: 14px;
   }
 
@@ -684,7 +686,7 @@ input:checked~.slider::before {
   }
 
   .dropdownList {
-    width: 130%;
+    width: 170px;
     position: absolute;
   }
 
@@ -824,6 +826,7 @@ input:checked~.slider::before {
   width: 100%;
   animation: slideFadeIn 0.3s ease forwards;
 }
+
 
 @keyframes slideFadeIn {
   0% {

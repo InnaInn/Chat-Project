@@ -6,25 +6,22 @@ import closeImgDark from "../img/closeImgDark.svg";
 import closeImgLight from "../img/closeImgLight.svg";
 import Randomizer from "./Randomizer/Randomizer";
 
-function Header({ language, toggleLanguage, translations, onToggleTheme, isLightTheme,  onSelectGame }) {
+function Header({ language, toggleLanguage, translations, onToggleTheme, isLightTheme, onSelectGame }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedGame, setSelectedGame] = useState(null); 
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
   const menuRef = useRef(null);
   const burgerRef = useRef(null);
 
-
-  const handleClickOutside = (event) => {
-    if (
-      menuRef.current &&
-      !menuRef.current.contains(event.target) &&
-      burgerRef.current &&
-      !burgerRef.current.contains(event.target)
-    ) {
-      setMenuOpen(false);
-    }
+  const handleGameSelect = (game) => {
+    setSelectedGame(game);
+    onSelectGame(game); 
   };
+
+  // Проверяем, выбрана ли игра Arkham Horror
+  const isArkhamHorror = selectedGame?.collectionType === "ArkhamHorror";
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -63,8 +60,19 @@ function Header({ language, toggleLanguage, translations, onToggleTheme, isLight
             <span className="slider"></span>
           </label>
         </div>
-        <GameSelector language={language} translations={translations} onSelectGame={onSelectGame} />
-        <Randomizer collectionType={onSelectGame}></Randomizer>
+        <GameSelector 
+          language={language} 
+          translations={translations} 
+          onSelectGame={handleGameSelect} 
+        />
+        
+        {isArkhamHorror && (
+          <Randomizer 
+            isLightTheme={isLightTheme}  
+            language={language} 
+            translations={translations} 
+          />
+        )}
       </div>
       <div
         className={`burgerIcon mobileOnly ${menuOpen ? "menuOpen" : ""}`}

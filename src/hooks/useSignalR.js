@@ -8,7 +8,7 @@ export function useSignalR(setMessages, userId, setIsLoading, setPageData) {
 
   useEffect(() => {
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl("http://192.168.0.169:8080/chatHub", { withCredentials: false })
+      .withUrl("http://192.168.0.111:8080/chatHub", { withCredentials: false })
       .withAutomaticReconnect()
       .configureLogging(signalR.LogLevel.Information)
       .build();
