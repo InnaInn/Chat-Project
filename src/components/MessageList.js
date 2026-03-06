@@ -20,6 +20,44 @@ function MessageList({
   const lastMessageRef = useRef(null);
   const [showPopup, setShowPopup] = useState(false);
 
+  const userInteractedRef = useRef(false);
+
+  const lastScrollTopRef = useRef(0);
+  const threshold = 50;
+
+  const handleScroll = () => {
+    const container = msgWrapperRef.current;
+    if (!container) return;
+
+    const scrollTop = container.scrollTop;
+    const scrollHeight = container.scrollHeight;
+    const clientHeight = container.clientHeight;
+    const distanceFromBottom = scrollHeight - scrollTop - clientHeight;
+
+
+    const scrollingUp = scrollTop < lastScrollTopRef.current;
+    lastScrollTopRef.current = scrollTop;
+
+
+    if (scrollingUp && distanceFromBottom > threshold) {
+      userInteractedRef.current = true;
+    }
+
+
+    if (distanceFromBottom <= threshold) {
+      userInteractedRef.current = false;
+    }
+  };
+
+
+  useEffect(() => {
+    const container = msgWrapperRef.current;
+    if (!container) return;
+    container.addEventListener('scroll', handleScroll);
+    return () => container.removeEventListener('scroll', handleScroll);
+  }, []);
+
+
   useEffect(() => {
     const container = msgWrapperRef.current;
     if (!container) return;
@@ -31,8 +69,12 @@ function MessageList({
     }
 
 
-    if (lastMessageRef.current) {
-      lastMessageRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (lastMessageRef.current && !userInteractedRef.current) {
+      requestAnimationFrame(() => {
+        if (!userInteractedRef.current) {
+          container.scrollTop = container.scrollHeight - container.clientHeight;
+        }
+      });
     }
   }, [messages]);
 
